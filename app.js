@@ -37,6 +37,7 @@ let currentCategory = "all";
 let selectedStars = 5;
 let cart = JSON.parse(localStorage.getItem("ugm_cart") || "[]");
 let reviews = JSON.parse(localStorage.getItem("ugm_reviews") || "null") || DEFAULT_REVIEWS;
+let promoExpired = false;
 
 function hasSupabase() {
   return SUPABASE_URL.startsWith("https://") && SUPABASE_KEY && SUPABASE_KEY.length > 10;
@@ -48,6 +49,14 @@ function sbHeaders() {
     "Authorization": `Bearer ${SUPABASE_KEY}`,
     "Content-Type": "application/json"
   };
+}
+
+function applyPromoText(text) {
+  const bar = document.querySelector(".promo-top-bar");
+  const el = document.getElementById("promoBannerText");
+  const clean = (text || "").trim();
+  if (el) el.innerText = clean;
+  if (bar) bar.style.display = (!clean || promoExpired) ? "none" : "";
 }
 
 function applyOpenStatus(isOpen) {
@@ -88,10 +97,9 @@ async function fetchProductsAndSettingsFromSupabase() {
     if (sRes.ok) {
       const sRows = await sRes.json();
       if (sRows && sRows[0]) {
-        const promoEl = document.getElementById("promoBannerText");
         const timeEl = document.getElementById("passTime");
         const origEl = document.getElementById("passOrigin");
-        if (promoEl && sRows[0].promo) promoEl.innerText = sRows[0].promo;
+        applyPromoText(sRows[0].promo);
         if (timeEl && sRows[0].cut_time) timeEl.innerText = sRows[0].cut_time;
         if (origEl && sRows[0].origin) origEl.innerText = sRows[0].origin;
         applyOpenStatus(sRows[0].is_open !== false);
@@ -413,8 +421,15 @@ function startPromoTimer() {
   const clock = document.getElementById("countdownClock");
   if (!clock) return;
   let sec = 4 * 3600 + 59 * 60 + 59;
-  setInterval(() => {
-    if (sec <= 0) sec = 5 * 3600;
+  const interval = setInterval(() => {
+    if (sec <= 0) {
+      clock.innerText = "00:00:00";
+      promoExpired = true;
+      const bar = document.querySelector(".promo-top-bar");
+      if (bar) bar.style.display = "none";
+      clearInterval(interval);
+      return;
+    }
     sec--;
     const h = String(Math.floor(sec / 3600)).padStart(2, "0");
     const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
