@@ -67,9 +67,9 @@ body {
 
 /* Navbar */
 .navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
   background: rgba(13, 8, 8, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
@@ -556,7 +556,7 @@ body {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.84);
-  z-index: 200;
+  z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -679,8 +679,4 @@ body {
 
   .addr-row { grid-template-columns: 1fr; }
   .btn-gps { padding: 9px 12px; }
-}
-header, .topbar, .navbar, .promo-top-bar {
-  position: static !important;
-  top: auto !important;
 }
