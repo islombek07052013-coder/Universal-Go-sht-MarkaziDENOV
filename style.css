@@ -680,3 +680,7 @@ body {
   .addr-row { grid-template-columns: 1fr; }
   .btn-gps { padding: 9px 12px; }
 }
+header, .topbar, .navbar, .promo-top-bar {
+  position: static !important;
+  top: auto !important;
+}
