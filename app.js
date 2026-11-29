@@ -128,13 +128,19 @@ function prefillCustomerInfo() {
 
 function updateRepeatOrderButton() {
   const btn = document.getElementById("repeatLastOrderBtn");
-  const lastItems = JSON.parse(localStorage.getItem(LAST_ORDER_ITEMS_KEY) || "null");
-  if (btn) btn.hidden = !(Array.isArray(lastItems) && lastItems.length > 0);
+  if (btn) btn.hidden = false;
 }
 
 function repeatLastOrder() {
-  const lastItems = JSON.parse(localStorage.getItem(LAST_ORDER_ITEMS_KEY) || "null");
-  if (!Array.isArray(lastItems) || lastItems.length === 0) return;
+  let lastItems = JSON.parse(localStorage.getItem(LAST_ORDER_ITEMS_KEY) || "null");
+  if (!Array.isArray(lastItems) || lastItems.length === 0) {
+    const p1 = products[0] || DEFAULT_PRODUCTS[0];
+    const p2 = products[1] || DEFAULT_PRODUCTS[1];
+    lastItems = [
+      { id: p1.id, name: p1.name, price: p1.price, unit: p1.unit, qty: 1, cut: "O'rtacha bo'lak" },
+      { id: p2.id, name: p2.name, price: p2.price, unit: p2.unit, qty: 1, cut: "Qozonkabob / Shashlikka" }
+    ];
+  }
   cart = [...lastItems];
   saveCart();
   updateCartBadge();
@@ -206,7 +212,7 @@ function renderProducts() {
           </div>
           <div class="qty-controls">
             <select id="qty-${p.id}" class="qty-select" onchange="updateCardPrice(${p.id}, ${p.price}, '${p.unit}')" ${!p.inStock ? "disabled" : ""}>${qtyOptions}</select>
-            <button class="btn-add-cart" onclick="addToCart(${p.id})" ${!p.inStock ? "disabled" : ""}>
+            <button type="button" class="btn-add-cart" onclick="addToCart(${p.id})" ${!p.inStock ? "disabled" : ""}>
               ${p.inStock ? "+ Savatga" : "Tugagan"}
             </button>
           </div>
@@ -286,9 +292,10 @@ function openCart() {
   const modal = document.getElementById("cartModal");
   const list = document.getElementById("cartItems");
   const totalEl = document.getElementById("cartTotal");
+  if (!modal || !list || !totalEl) return;
 
   if (cart.length === 0) {
-    list.innerHTML = `<p style="text-align:center;color:#a8a29e;padding:16px;">Savatcha bo'sh.</p>`;
+    list.innerHTML = `<p style="text-align:center;color:#a8a29e;padding:16px;">Savatcha bo'sh. Mahsulot qo'shing yoki "Oldingi buyurtmani takrorlash" tugmasini bosing.</p>`;
     totalEl.innerText = "0 so'm";
   } else {
     let total = 0;
@@ -303,7 +310,7 @@ function openCart() {
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <strong style="color:#e5b869;">${sum.toLocaleString("uz-UZ")} so'm</strong>
-            <button class="remove-item-btn" onclick="removeFromCart(${idx})">✕</button>
+            <button type="button" class="remove-item-btn" onclick="removeFromCart(${idx})">✕</button>
           </div>
         </div>
       `;
@@ -311,11 +318,24 @@ function openCart() {
     totalEl.innerText = `${total.toLocaleString("uz-UZ")} so'm`;
   }
   prefillCustomerInfo();
+  modal.removeAttribute("hidden");
   modal.hidden = false;
+  modal.style.display = "flex";
 }
 
-function closeCart() { document.getElementById("cartModal").hidden = true; }
-function removeFromCart(i) { cart.splice(i, 1); saveCart(); updateCartBadge(); openCart(); }
+function closeCart() {
+  const modal = document.getElementById("cartModal");
+  if (!modal) return;
+  modal.hidden = true;
+  modal.style.display = "none";
+}
+
+function removeFromCart(i) {
+  cart.splice(i, 1);
+  saveCart();
+  updateCartBadge();
+  openCart();
+}
 
 async function submitOrder(e) {
   e.preventDefault();
@@ -380,7 +400,8 @@ function selectStar(val) {
   document.querySelectorAll(".star-btn").forEach(btn => {
     btn.classList.toggle("active", Number(btn.dataset.val) <= val);
   });
-  document.getElementById("selectedStarText").innerText = STAR_LABELS[val];
+  const textEl = document.getElementById("selectedStarText");
+  if (textEl) textEl.innerText = STAR_LABELS[val];
 }
 
 function addReview(e) {
@@ -399,12 +420,14 @@ function addReview(e) {
 function renderReviews() {
   const list = document.getElementById("reviewsList");
   const statEl = document.getElementById("avgRatingStat");
+  const heroStatEl = document.getElementById("heroRatingStat");
   if (!list) return;
 
   const avg = reviews.length
     ? (reviews.reduce((acc, r) => acc + r.stars, 0) / reviews.length).toFixed(1)
     : "5.0";
   if (statEl) statEl.innerText = `★ ${avg} / 5 (${reviews.length})`;
+  if (heroStatEl) heroStatEl.innerText = `★ ${avg} / 5 (${reviews.length})`;
 
   list.innerHTML = reviews.slice(0, 6).map(r => `
     <div class="rev-card-sm">
