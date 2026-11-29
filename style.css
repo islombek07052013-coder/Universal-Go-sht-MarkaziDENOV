@@ -7,7 +7,7 @@
   --accent-gold-light: #f8e1b4;
   --text-main: #f8fafc;
   --text-muted: #a8a29e;
-  --border-color: rgba(229, 184, 105, 0.18);
+  --border-color: rgba(229, 184, 105, 0.2);
 }
 
 * {
@@ -251,6 +251,10 @@ body {
   color: #fff;
   border: 1px solid var(--border-color);
 }
+.btn-outline:hover {
+  border-color: var(--accent-gold);
+  background: rgba(229, 184, 105, 0.12);
+}
 
 .hero-stats {
   display: grid;
@@ -266,11 +270,11 @@ body {
 
 /* Compact Sections */
 .compact-section, .catalog-section {
-  padding: 36px 0;
+  padding: 38px 0;
   border-bottom: 1px solid var(--border-color);
 }
 .section-head { text-align: center; margin-bottom: 22px; }
-.compact-head { margin-bottom: 16px; }
+.compact-head { margin-bottom: 18px; }
 .sub-label {
   color: var(--accent-gold);
   font-size: 0.72rem;
@@ -454,8 +458,8 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  padding: 14px;
-  margin-bottom: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
 }
 .rating-top {
   display: flex;
@@ -463,15 +467,240 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .star-picker { display: inline-flex; gap: 4px; margin-top: 4px; }
 .star-btn {
   background: none;
   border: none;
-  font-size: 1.5rem;
-  color: #44403c;
+  font-size: 1.55rem;
+  color: #57534e;
   cursor: pointer;
   line-height: 1;
 }
 .star-btn.active { color: #fbbf24; }
+.star-hint { font-size: 0.84rem; color: var(--accent-gold); font-weight: 700; }
+.rating-inputs {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  gap: 10px;
+}
+.rating-inputs input {
+  width: 100%;
+  background: #0d0808;
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+}
+
+.reviews-compact-grid, .faq-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.rev-card-sm {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+}
+.rev-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+.rev-stars {
+  color: #fbbf24;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+}
+.rev-card-sm p { font-size: 0.84rem; color: #d6d3d1; }
+
+/* Chiroyli FAQ Kartochkalari */
+.faq-card {
+  background: linear-gradient(160deg, #1b1111, #130c0c);
+  border: 1px solid rgba(229, 184, 105, 0.25);
+  border-radius: 14px;
+  padding: 16px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.faq-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-gold);
+}
+.faq-q {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--accent-gold-light);
+  margin-bottom: 8px;
+}
+.faq-a {
+  font-size: 0.84rem;
+  color: #d6d3d1;
+  line-height: 1.55;
+}
+
+/* Compact Location */
+.location-compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.location-compact h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.55rem;
+  margin: 4px 0 8px;
+}
+.loc-line { font-size: 0.9rem; color: #d6d3d1; margin-bottom: 6px; }
+.loc-line a { color: var(--accent-gold); text-decoration: none; }
+.map-box iframe {
+  width: 100%;
+  height: 200px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+/* Footer */
+.footer { background: #080505; }
+.footer-bottom {
+  text-align: center;
+  padding: 18px 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.dev-credit { color: var(--accent-gold); font-weight: 700; margin-top: 4px; }
+
+/* Modal & Address Selector */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.84);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-box {
+  background: #181010;
+  border: 1px solid var(--accent-gold);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 16px;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+.modal-header h3 { font-size: 1.05rem; }
+.close-btn { background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 0.88rem;
+}
+.remove-item-btn {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.total-row { display: flex; justify-content: space-between; font-size: 1.05rem; margin: 12px 0; }
+.order-form { display: flex; flex-direction: column; gap: 9px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.order-form input, .order-form select, .order-form textarea {
+  width: 100%;
+  background: #0d0808;
+  border: 1px solid var(--border-color);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+.address-box {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(229, 184, 105, 0.25);
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.addr-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.btn-gps {
+  background: rgba(229, 184, 105, 0.16);
+  color: var(--accent-gold-light);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 0 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .products-grid,
+  .reviews-compact-grid,
+  .faq-compact-grid,
+  .passport-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .status-pill { display: none; }
+  .brand-title { font-size: 0.92rem; }
+  .brand-sub { font-size: 0.58rem; letter-spacing: 1px; }
+  .btn-cart { padding: 8px 11px; font-size: 0.82rem; }
+
+  .hero { padding: 36px 0 30px; }
+  .hero-stats {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .products-grid,
+  .reviews-compact-grid,
+  .faq-compact-grid,
+  .passport-grid,
+  .location-compact,
+  .rating-inputs,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .category-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn { flex-shrink: 0; }
+
+  .addr-row { grid-template-columns: 1fr; }
+  .btn-gps { padding: 9px 12px; }
+}
