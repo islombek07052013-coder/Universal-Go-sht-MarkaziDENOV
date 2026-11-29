@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Universal Go'sht Markazi — Halol va Yangi Go'sht Mahsulotlari</title>
+  <title>Universal Go'sht Markazi — Halol va Yangi Go'sht</title>
   <meta name="theme-color" content="#0d0808">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,21 +13,18 @@
 </head>
 <body>
 
-  <!-- Aksiya Lentasi -->
+  <!-- AKSIYA LENTASI -->
   <div class="promo-top-bar">
     <div class="container promo-bar-inner">
       <span id="promoBannerText">🔥 AKSIYA: Bugun 5 kg dan ortiq xaridlarga yetkazib berish BEPUL!</span>
-      <div class="promo-timer">
-        <span>Tugashiga:</span>
-        <strong id="countdownClock">04:59:59</strong>
-      </div>
+      <span class="promo-timer">Tugashiga: <b id="countdownClock">04:59:59</b></span>
     </div>
   </div>
 
-  <!-- Navigatsiya -->
+  <!-- YUQORI MENYU -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand">
+      <a href="#" class="brand">
         <div class="brand-icon">🥩</div>
         <div>
           <span class="brand-title">UNIVERSAL</span>
@@ -36,101 +33,121 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#fresh-passport">Bugungi kirim</a>
+        <a href="#passport">Bugungi kirim</a>
         <a href="#catalog">Mahsulotlar</a>
         <a href="#reviews">Baholar</a>
         <a href="#faq">Savollar</a>
-        <a href="#contact">Manzil</a>
+        <a href="#location">Manzil</a>
       </nav>
 
       <div class="nav-right">
         <span id="openStatusBadge" class="status-pill open">🟢 Hozir ochiq</span>
         <button type="button" class="btn-cart" onclick="openCart()">
-          🛒 <span>Savatcha</span> <span id="cartCount" class="badge">0</span>
+          🛒 Savatcha <span id="cartCount" class="badge">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Asosiy Ekran -->
-  <section class="hero" id="top">
+  <!-- ASOSIY BANNER -->
+  <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="container hero-content">
-      <div class="halal-pill">✨ 100% HALOL • HAR KUNI YANGI SO'YILGAN</div>
-      <h1>Eng sara va yangi<br><span class="gold-text">go'sht mahsulotlari</span></h1>
+      <span class="halal-pill">✦ 100% HALOL • HAR KUNI YANGI SO'YILGAN</span>
+      <h1>ENG SARA VA YANGI <span class="gold-text">GO'SHT MAHSULOTLARI</span></h1>
       <p>Mol va qo'y go'shti, xom tovuq, yangi baliq, alohida kalla-pocha (oyoq, jigar, qazi) va pishirishga tayyor kalapochalar — taomingizga qarab to'g'rab, yetkazib beramiz.</p>
-      
+
       <div class="hero-btns">
         <a href="#catalog" class="btn btn-gold">Katalogni ko'rish ↓</a>
         <a href="tel:+998901234567" class="btn btn-outline">📞 Qo'ng'iroq</a>
-        <button type="button" id="repeatLastOrderBtn" class="btn btn-outline" hidden onclick="repeatLastOrder()">🔁 Oldingi buyurtmani takrorlash</button>
+        <button type="button" id="repeatLastOrderBtn" class="btn btn-outline" onclick="repeatLastOrder()">🔁 Oldingi buyurtmani takrorlash</button>
       </div>
 
       <div class="hero-stats">
-        <div class="stat-item"><strong>07:00 – 22:00</strong><span>Ish vaqti</span></div>
-        <div class="stat-item"><strong>30-45 daq</strong><span>Yetkazish</span></div>
-        <div class="stat-item"><strong id="avgRatingStat">★ 4.9 / 5</strong><span>Xaridorlar bahosi</span></div>
+        <div class="stat-item">
+          <strong>07:00 – 22:00</strong>
+          <span>Ish vaqti</span>
+        </div>
+        <div class="stat-item">
+          <strong>30–45 daq</strong>
+          <span>Yetkazish</span>
+        </div>
+        <div class="stat-item">
+          <strong id="heroRatingStat">★ 4.7 / 5 (3)</strong>
+          <span>Xaridorlar bahosi</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Bugungi Kirim / Sifat Pasporti -->
-  <section class="compact-section" id="fresh-passport">
+  <!-- BUGUNGI YANGI KIRIM -->
+  <section id="passport" class="compact-section">
     <div class="container">
       <div class="passport-card">
         <div class="passport-top">
-          <span class="passport-badge">🟢 BUGUNGI YANGI KIRIM</span>
-          <span class="passport-cert">🛡️ Veterinariya &amp; Halol nazorati</span>
+          <span class="passport-badge">● BUGUNGI YANGI KIRIM</span>
+          <span class="passport-cert">✦ Veterinariya &amp; Halol nazorati</span>
         </div>
         <div class="passport-grid">
-          <div class="p-item"><span>So'yilgan vaqt</span><strong id="passTime">Bugun, 05:30</strong></div>
-          <div class="p-item"><span>Manba</span><strong id="passOrigin">Yaylov boqma moli</strong></div>
-          <div class="p-item"><span>Harorat</span><strong>+2°C sovutkich</strong></div>
-          <div class="p-item"><span>Holati</span><strong>Yangi, pishmagan (xom)</strong></div>
+          <div class="p-item">
+            <span>So'yilgan vaqt</span>
+            <strong id="passTime">Bugun, 05:30</strong>
+          </div>
+          <div class="p-item">
+            <span>Manba</span>
+            <strong id="passOrigin">Yaylov boqma moli</strong>
+          </div>
+          <div class="p-item">
+            <span>Harorat</span>
+            <strong>+2°C sovutkich</strong>
+          </div>
+          <div class="p-item">
+            <span>Holati</span>
+            <strong>Yangi, pishmagan (xom)</strong>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Mahsulotlar Katalogi -->
-  <section class="catalog-section" id="catalog">
+  <!-- KATALOG -->
+  <section id="catalog" class="catalog-section">
     <div class="container">
       <div class="section-head">
         <span class="sub-label">ASSORTIMENT</span>
-        <h2>Go'sht va Mahsulotlar</h2>
+        <h2>GO'SHT VA MAHSULOTLAR</h2>
       </div>
 
       <div class="filter-bar">
-        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Qidirish: lahm, qo'y, tovuq, baliq, oyoq, jigar, qazi, shashlik..." oninput="renderProducts()">
-        
+        <input type="search" id="searchInput" class="search-box" placeholder="🔍 Qidirish: lahm, qo'y, tovuq, baliq, oyoq, jigar, qazi, shashlik..." oninput="renderProducts()">
         <div class="category-tabs">
-          <button class="tab-btn active" onclick="setCategory('all', this)">Barchasi</button>
-          <button class="tab-btn" onclick="setCategory('gosht', this)">🥩 Mol va Qo'y</button>
-          <button class="tab-btn" onclick="setCategory('tovuq', this)">🍗 Tovuq (xom)</button>
-          <button class="tab-btn" onclick="setCategory('baliq', this)">🐟 Baliqlar</button>
-          <button class="tab-btn" onclick="setCategory('kallapocha', this)">🦴 Kalla-pocha / Qismlar</button>
-          <button class="tab-btn" onclick="setCategory('tayyor', this)">🔥 Kalapochalar (xom)</button>
+          <button type="button" class="tab-btn active" onclick="setCategory('all', this)">Barchasi</button>
+          <button type="button" class="tab-btn" onclick="setCategory('gosht', this)">🥩 Mol va Qo'y</button>
+          <button type="button" class="tab-btn" onclick="setCategory('tovuq', this)">🍗 Tovuq (xom)</button>
+          <button type="button" class="tab-btn" onclick="setCategory('baliq', this)">🐟 Baliqlar</button>
+          <button type="button" class="tab-btn" onclick="setCategory('kallapocha', this)">🦴 Kalla-pocha / Qismlar</button>
+          <button type="button" class="tab-btn" onclick="setCategory('tayyor', this)">🔥 Kalapochalar (xom)</button>
         </div>
       </div>
 
-      <div class="products-grid" id="productsGrid"></div>
+      <div id="productsGrid" class="products-grid"></div>
     </div>
   </section>
 
-  <!-- Ixcham Baholash va Sharhlar -->
-  <section class="compact-section" id="reviews">
+  <!-- XARIDORLAR REYTINGI VA FIKRI -->
+  <section id="reviews" class="compact-section">
     <div class="container">
       <div class="section-head compact-head">
         <span class="sub-label">BUYURTMADAN KEYINGI BAHOLAR</span>
-        <h2>Xaridorlar Reytingi va Fikri</h2>
+        <h2>XARIDORLAR REYTINGI VA FIKRI</h2>
       </div>
 
-      <form class="rating-box" onsubmit="addReview(event)">
+      <div class="rating-box">
         <div class="rating-top">
           <div>
-            <strong>Buyurtmani oldingizmi? Baho bering:</strong>
-            <div class="star-picker" id="starPicker" aria-label="Yulduz tanlash">
+            <span style="font-size:0.9rem; font-weight:700;">Buyurtmani oldingizmi? Baho bering:</span>
+            <div class="star-picker" id="starPicker">
               <button type="button" class="star-btn active" data-val="1" onclick="selectStar(1)">★</button>
               <button type="button" class="star-btn active" data-val="2" onclick="selectStar(2)">★</button>
               <button type="button" class="star-btn active" data-val="3" onclick="selectStar(3)">★</button>
@@ -138,128 +155,129 @@
               <button type="button" class="star-btn active" data-val="5" onclick="selectStar(5)">★</button>
             </div>
           </div>
-          <span id="selectedStarText" class="star-hint">5 ta yulduz — A'lo</span>
+          <span id="selectedStarText" class="star-hint">5 yulduz — A'lo</span>
+          <span id="avgRatingStat" class="star-hint">★ 4.7 / 5 (3)</span>
         </div>
 
-        <div class="rating-inputs">
+        <form onsubmit="addReview(event)" class="rating-inputs">
           <input type="text" id="revName" placeholder="Ismingiz" required>
-          <input type="text" id="revComment" placeholder="Qisqa fikringiz (masalan: go'sht yumshoq va yangi chiqdi)" required>
+          <input type="text" id="revComment" placeholder="Qisqa fikringiz (masalan: go'shtlar yangi va yumshoq)" required>
           <button type="submit" class="btn btn-gold btn-sm">Baho berish</button>
-        </div>
-      </form>
+        </form>
+      </div>
 
-      <div class="reviews-compact-grid" id="reviewsList"></div>
+      <div id="reviewsList" class="reviews-compact-grid"></div>
     </div>
   </section>
 
-  <!-- Ixcham Savol-Javob -->
-  <section class="compact-section" id="faq">
+  <!-- SAVOL-JAVOB -->
+  <section id="faq" class="compact-section">
     <div class="container">
       <div class="section-head compact-head">
         <span class="sub-label">YORDAM</span>
-        <h2>Savol-Javob</h2>
+        <h2>SAVOL-JAVOB</h2>
       </div>
+
       <div class="faq-compact-grid">
-        <details class="faq-item">
-          <summary>Go'shtni qanday to'g'rab berasiz?</summary>
-          <p>Oshga, qozonkabobga, shashlikka yoki qiymalab — har bir mahsulot kartochkasidan o'zingiz tanlaysiz.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Mahsulotlar pishmagan (xom)mi?</summary>
-          <p>Ha, barcha go'sht, tovuq, baliq, oyoq-jigar-qazi va kalapochalar yangi, pishirilmagan holatda sotiladi.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Yetkazish va to'lov qanday?</summary>
-          <p>30–45 daqiqada yetkazamiz (5 kg dan ko'pida tekin). Naqd yoki Click/Payme karta orqali to'lanadi.</p>
-        </details>
+        <div class="faq-card">
+          <div class="faq-q">🔪 Go'shtni qanday to'g'rab berasiz?</div>
+          <p class="faq-a">Oshga, qozonkabobga, shashlikka yoki qiymalab — har bir mahsulot kartochkasidan o'zingiz tanlaysiz.</p>
+        </div>
+        <div class="faq-card">
+          <div class="faq-q">🥩 Mahsulotlar pishmagan (xom)mi?</div>
+          <p class="faq-a">Ha, barcha go'sht, tovuq, baliq, oyoq-jigar-qazi va kalapochalar yangi, pishirilmagan holatda sotiladi.</p>
+        </div>
+        <div class="faq-card">
+          <div class="faq-q">🚚 Yetkazish va to'lov qanday?</div>
+          <p class="faq-a">30–45 daqiqada yetkazamiz (5 kg dan ko'pida tekin). Naqd yoki Click/Payme karta orqali to'lanadi.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Ixcham Manzil va Xarita -->
-  <section class="compact-section" id="contact">
+  <!-- MANZIL -->
+  <section id="location" class="compact-section">
     <div class="container location-compact">
       <div>
-        <span class="sub-label">MANZIL</span>
-        <h2>Universal Go'sht Markazi</h2>
-        <p class="loc-line">📍 Markaziy ko'cha, Denov • 🕒 07:00 – 22:00</p>
+        <span class="sub-label">BIZNING MANZIL</span>
+        <h2>UNIVERSAL GO'SHT MARKAZI</h2>
+        <p class="loc-line">📍 Denov shahri, Markaziy dehqon bozori yonida</p>
         <p class="loc-line">📞 <a href="tel:+998901234567">+998 90 123 45 67</a></p>
-        <div class="hero-btns" style="margin-top:14px; margin-bottom:0;">
-          <a href="https://maps.google.com" target="_blank" class="btn btn-gold btn-sm">🗺️ Xarita</a>
-          <a href="tel:+998901234567" class="btn btn-outline btn-sm">📞 Qo'ng'iroq</a>
-        </div>
+        <p class="loc-line">🕒 Har kuni: 07:00 – 22:00</p>
       </div>
       <div class="map-box">
         <iframe
-          title="Do'kon xaritasi"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=67.8900%2C38.2600%2C67.9100%2C38.2750&layer=mapnik"
-          loading="lazy">
+          src="https://www.openstreetmap.org/export/embed.html?bbox=67.875%2C38.260%2C67.915%2C38.285&layer=mapnik"
+          loading="lazy"
+          title="Do'kon manzili">
         </iframe>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
-    <div class="footer-bottom">
-      <p>&copy; 2026 Universal Go'sht Markazi. Barcha huquqlar himoyalangan.</p>
-      <p class="dev-credit">Dasturchi: Islom Xikmatullayev</p>
+    <div class="container footer-bottom">
+      <div>© 2026 Universal Go'sht Markazi. Barcha huquqlar himoyalangan.</div>
+      <div class="dev-credit">Halol • Yangi • Ishonchli</div>
     </div>
   </footer>
 
   <!-- SAVATCHA VA BUYURTMA MODALI -->
-  <div id="cartModal" class="modal-backdrop" hidden>
+  <div id="cartModal" class="modal-backdrop" hidden onclick="if(event.target===this)closeCart()">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>🛒 Buyurtma rasmiylashtirish</h3>
-        <button class="close-btn" onclick="closeCart()">&times;</button>
+        <h3>🛒 Savatcha va Buyurtma</h3>
+        <button type="button" class="close-btn" onclick="closeCart()">×</button>
       </div>
-      <div id="cartItems" class="cart-items-list"></div>
-      <div class="cart-summary">
-        <div class="total-row">
-          <span>Jami summa:</span>
-          <strong id="cartTotal" class="gold-text">0 so'm</strong>
-        </div>
 
-        <form id="orderForm" onsubmit="submitOrder(event)" class="order-form">
+      <div id="cartItems"></div>
+
+      <div class="total-row">
+        <span>Jami summa:</span>
+        <strong id="cartTotal" style="color:var(--accent-gold);">0 so'm</strong>
+      </div>
+
+      <form class="order-form" onsubmit="submitOrder(event)">
+        <div class="two-col">
           <input type="text" id="custName" placeholder="Ismingiz" required>
           <input type="tel" id="custPhone" placeholder="Telefon (+998...)" required>
+        </div>
 
-          <div class="two-col">
-            <select id="deliveryType" onchange="toggleAddressFields()">
-              <option value="Yetkazib berish">🚚 Yetkazib berish</option>
-              <option value="O'zim olib ketaman">🏪 Do'kondan olish</option>
-            </select>
-            <select id="paymentType">
-              <option value="Naqd">💵 Naqd pul</option>
-              <option value="Click / Payme karta">💳 Click / Payme</option>
-            </select>
-          </div>
-
-          <div id="addressBlock" class="address-box">
-            <div class="addr-row">
-              <select id="districtSelect" onchange="fillDistrictToInput()">
-                <option value="">📍 Mahalla / hududni tanlang...</option>
-                <option value="Markaziy ko'cha">Markaziy ko'cha</option>
-                <option value="Bog'ishamol mahallasi">Bog'ishamol mahallasi</option>
-                <option value="Shodlik mahallasi">Shodlik mahallasi</option>
-                <option value="Mustaqillik ko'chasi">Mustaqillik ko'chasi</option>
-              </select>
-              <button type="button" class="btn-gps" onclick="detectLocation()">🎯 Joylashuvim</button>
-            </div>
-            <input type="text" id="custAddress" placeholder="Ko'cha, uy raqami yoki mo'ljalni kiriting..." required>
-          </div>
-
-          <select id="deliveryTime">
-            <option value="Imkon qadar tez (30-45 daq)">⏱️ Imkon qadar tez (30–45 daq)</option>
-            <option value="Bugun kechqurun (18:00–20:00)">🌆 Bugun kechqurun (18:00–20:00)</option>
-            <option value="Ertaga ertalab (08:00–10:00)">🌅 Ertaga ertalab (08:00–10:00)</option>
+        <div class="two-col">
+          <select id="deliveryType" onchange="toggleAddressFields()">
+            <option value="Yetkazib berish">🚚 Yetkazib berish</option>
+            <option value="O'zi olib ketish">🏪 Do'kondan olib ketish</option>
           </select>
+          <select id="paymentType">
+            <option value="Naqd">💵 Naqd pul</option>
+            <option value="Karta / Click / Payme">💳 Karta / Click / Payme</option>
+          </select>
+        </div>
 
-          <textarea id="custNote" rows="2" placeholder="Qo'shimcha izoh (ixtiyoriy)..."></textarea>
-          <button type="submit" class="btn btn-gold" style="width: 100%;">✅ Buyurtmani yuborish</button>
-        </form>
-      </div>
+        <div id="addressBlock" class="address-box">
+          <select id="districtSelect" onchange="fillDistrictToInput()">
+            <option value="">-- Mahalla / Hududni tanlang --</option>
+            <option value="Denov markaz">Denov markaz</option>
+            <option value="Dehqon bozor atrofida">Dehqon bozor atrofida</option>
+            <option value="Lochin / Yangi shahar">Lochin / Yangi shahar</option>
+            <option value="Sino / Shodlik">Sino / Shodlik</option>
+          </select>
+          <div class="addr-row">
+            <input type="text" id="custAddress" placeholder="Ko'cha, uy raqami yoki mo'ljal..." required>
+            <button type="button" class="btn-gps" onclick="detectLocation()">📍 GPS</button>
+          </div>
+        </div>
+
+        <select id="deliveryTime">
+          <option value="Imkon qadar tez (30-45 daq)">⚡ Imkon qadar tez (30-45 daq)</option>
+          <option value="Tushlikka (12:00 - 13:30)">🍽️ Tushlikka (12:00 - 13:30)</option>
+          <option value="Kechki ovqatga (18:00 - 19:30)">🌙 Kechki ovqatga (18:00 - 19:30)</option>
+        </select>
+
+        <textarea id="custNote" rows="2" placeholder="Qo'shimcha izoh (masalan: yog'sizroq, qo'ng'iroq qiling)..."></textarea>
+
+        <button type="submit" class="btn btn-gold" style="width:100%; margin-top:4px;">✅ Buyurtmani yuborish</button>
+      </form>
     </div>
   </div>
 
