@@ -8,12 +8,155 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="app.js?v=5" defer></script>
+  <style>
+    :root {
+      --bg-dark: #0d0808;
+      --bg-card: #181010;
+      --accent-red: #991b1b;
+      --accent-gold: #e5b869;
+      --accent-gold-light: #f8e1b4;
+      --text-main: #f8fafc;
+      --text-muted: #a8a29e;
+      --border-color: rgba(229, 184, 105, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-dark); color: var(--text-main); line-height: 1.5; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .gold-text { background: linear-gradient(135deg, #fff 15%, var(--accent-gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(13, 8, 8, 0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); padding: 11px 0; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-icon { width: 38px; height: 38px; background: linear-gradient(135deg, #b91c1c, #7f1d1d); border: 1px solid var(--accent-gold); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .brand-title { display: block; font-family: 'Cinzel', serif; font-weight: 800; font-size: 1rem; color: #fff; }
+    .brand-sub { display: block; font-size: 0.62rem; color: var(--accent-gold); letter-spacing: 1.5px; font-weight: 700; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: #e7e5e4; text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .nav-links a:hover { color: var(--accent-gold); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .status-pill { font-size: 0.76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+    .status-pill.open { background: rgba(74, 222, 128, 0.14); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35); }
+    .status-pill.closed { background: rgba(248, 113, 113, 0.14); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.35); }
+    .btn-cart { background: linear-gradient(135deg, var(--accent-gold), #c28e38); color: #0d0808; border: none; padding: 9px 13px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .badge { background: #0d0808; color: var(--accent-gold); padding: 2px 7px; border-radius: 999px; font-size: 0.76rem; }
+
+    .promo-top-bar { margin-top: 62px; background: linear-gradient(90deg, #7f1d1d, #991b1b, #7f1d1d); color: #fff; font-size: 0.82rem; font-weight: 600; padding: 8px 0; }
+    .promo-bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .promo-timer { background: rgba(0, 0, 0, 0.35); padding: 2px 9px; border-radius: 6px; color: var(--accent-gold-light); }
+
+    .hero { position: relative; padding: 55px 0 45px; overflow: hidden; border-bottom: 1px solid var(--border-color); }
+    .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; opacity: 0.22; }
+    .hero-overlay { position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(153, 27, 27, 0.35), rgba(13, 8, 8, 0.96) 75%); }
+    .hero-content { position: relative; z-index: 2; max-width: 740px; }
+    .halal-pill { display: inline-block; background: rgba(229, 184, 105, 0.12); border: 1px solid var(--border-color); color: var(--accent-gold-light); padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; margin-bottom: 14px; }
+    .hero h1 { font-family: 'Cinzel', serif; font-size: clamp(1.85rem, 6vw, 3.2rem); line-height: 1.15; margin-bottom: 12px; }
+    .hero p { color: #d6d3d1; font-size: 0.96rem; margin-bottom: 20px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn { padding: 11px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-size: 0.92rem; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-sm { padding: 9px 14px; font-size: 0.85rem; }
+    .btn-gold { background: linear-gradient(135deg, var(--accent-gold), #c28e38); color: #0d0808; }
+    .btn-outline { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid var(--border-color); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: rgba(24, 16, 16, 0.9); border: 1px solid var(--border-color); padding: 14px; border-radius: 14px; }
+    .stat-item strong { display: block; color: var(--accent-gold); font-size: 0.98rem; }
+    .stat-item span { font-size: 0.76rem; color: var(--text-muted); }
+
+    .compact-section, .catalog-section { padding: 38px 0; border-bottom: 1px solid var(--border-color); }
+    .section-head { text-align: center; margin-bottom: 22px; }
+    .compact-head { margin-bottom: 18px; }
+    .sub-label { color: var(--accent-gold); font-size: 0.72rem; font-weight: 800; letter-spacing: 1.6px; }
+    .section-head h2 { font-family: 'Cinzel', serif; font-size: clamp(1.45rem, 4.5vw, 1.85rem); margin-top: 4px; }
+
+    .passport-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; }
+    .passport-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .passport-badge { font-size: 0.74rem; font-weight: 800; color: #4ade80; background: rgba(74, 222, 128, 0.1); padding: 3px 10px; border-radius: 999px; }
+    .passport-cert { font-size: 0.8rem; color: var(--accent-gold-light); font-weight: 600; }
+    .passport-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .p-item span { display: block; font-size: 0.74rem; color: var(--text-muted); }
+    .p-item strong { font-size: 0.9rem; color: #fff; }
+
+    .filter-bar { margin-bottom: 20px; }
+    .search-box { width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); color: #fff; padding: 12px 14px; border-radius: 11px; font-size: 0.92rem; margin-bottom: 12px; outline: none; }
+    .category-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { background: var(--bg-card); color: #d6d3d1; border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 9px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .tab-btn.active, .tab-btn:hover { background: var(--accent-red); color: #fff; border-color: var(--accent-gold); }
+
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .product-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .prod-img-wrap { position: relative; height: 175px; overflow: hidden; background: #1f1414; }
+    .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .prod-cat-badge { position: absolute; top: 10px; left: 10px; background: rgba(13, 8, 8, 0.88); color: var(--accent-gold-light); padding: 3px 9px; border-radius: 7px; font-size: 0.72rem; font-weight: 700; }
+    .sold-out-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #f87171; }
+    .prod-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .prod-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .prod-desc { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 10px; flex: 1; }
+    .cut-select { width: 100%; background: #0d0808; color: #e7e5e4; border: 1px solid var(--border-color); padding: 8px 10px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 10px; }
+    .prod-price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .prod-price { font-size: 1.12rem; font-weight: 800; color: var(--accent-gold); }
+    .prod-unit { font-size: 0.78rem; color: var(--text-muted); }
+    .qty-controls { display: flex; gap: 8px; }
+    .qty-select { background: #0d0808; color: #fff; border: 1px solid var(--border-color); padding: 9px 10px; border-radius: 9px; font-weight: 700; font-size: 0.86rem; }
+    .btn-add-cart { flex: 1; background: linear-gradient(135deg, #b91c1c, #7f1d1d); color: #fff; border: 1px solid rgba(229, 184, 105, 0.35); padding: 9px 12px; border-radius: 9px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+
+    /* Sariq yulduzlar va baholar */
+    .rating-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .rating-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .star-picker { display: inline-flex; gap: 4px; margin-top: 4px; }
+    .star-btn { background: none; border: none; font-size: 1.55rem; color: #57534e; cursor: pointer; line-height: 1; }
+    .star-btn.active { color: #fbbf24 !important; }
+    .star-hint { font-size: 0.84rem; color: var(--accent-gold); font-weight: 700; }
+    .rating-inputs { display: grid; grid-template-columns: 190px 1fr auto; gap: 10px; }
+    .rating-inputs input { width: 100%; background: #0d0808; border: 1px solid var(--border-color); color: #fff; padding: 10px 12px; border-radius: 9px; font-size: 0.88rem; }
+    .reviews-compact-grid, .faq-compact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .rev-card-sm { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; }
+    .rev-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; margin-bottom: 6px; }
+    .rev-stars { color: #fbbf24 !important; letter-spacing: 1px; font-size: 0.95rem; }
+    .rev-card-sm p { font-size: 0.84rem; color: #d6d3d1; }
+
+    /* Chiroyli Savol-Javob kartochkalari */
+    .faq-card { background: linear-gradient(160deg, #1d1212, #120b0b); border: 1px solid rgba(229, 184, 105, 0.28); border-radius: 14px; padding: 16px; }
+    .faq-q { font-weight: 700; font-size: 0.92rem; color: var(--accent-gold-light); margin-bottom: 8px; }
+    .faq-a { font-size: 0.84rem; color: #d6d3d1; line-height: 1.55; }
+
+    .location-compact { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .location-compact h2 { font-family: 'Cinzel', serif; font-size: 1.55rem; margin: 4px 0 8px; }
+    .loc-line { font-size: 0.9rem; color: #d6d3d1; margin-bottom: 6px; }
+    .loc-line a { color: var(--accent-gold); text-decoration: none; }
+    .map-box iframe { width: 100%; height: 200px; border: 1px solid var(--border-color); border-radius: 12px; }
+    .footer { background: #080505; }
+    .footer-bottom { text-align: center; padding: 18px 14px; font-size: 0.82rem; color: var(--text-muted); }
+    .dev-credit { color: var(--accent-gold); font-weight: 700; margin-top: 4px; }
+
+    /* Modal oyna — har doim markazda, qora fon ustida */
+    .modal-backdrop { position: fixed !important; inset: 0 !important; background: rgba(0, 0, 0, 0.85) !important; z-index: 9999 !important; display: flex; align-items: center; justify-content: center; padding: 12px; }
+    .modal-backdrop[hidden] { display: none !important; }
+    .modal-box { background: #181010; border: 1px solid var(--accent-gold); border-radius: 16px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+    .modal-header h3 { font-size: 1.05rem; }
+    .close-btn { background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
+    .cart-item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; }
+    .remove-item-btn { background: rgba(239, 68, 68, 0.15); color: #f87171; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+    .total-row { display: flex; justify-content: space-between; font-size: 1.05rem; margin: 12px 0; }
+    .order-form { display: flex; flex-direction: column; gap: 9px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .order-form input, .order-form select, .order-form textarea { width: 100%; background: #0d0808; border: 1px solid var(--border-color); color: #fff; padding: 10px 12px; border-radius: 9px; font-family: inherit; font-size: 0.88rem; }
+    .address-box { background: rgba(255,255,255,0.02); border: 1px solid rgba(229, 184, 105, 0.25); padding: 10px; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .addr-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .btn-gps { background: rgba(229, 184, 105, 0.16); color: var(--accent-gold-light); border: 1px solid var(--border-color); border-radius: 9px; padding: 0 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+
+    @media (max-width: 900px) {
+      .products-grid, .reviews-compact-grid, .faq-compact-grid, .passport-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .status-pill { display: none; }
+      .hero-stats, .products-grid, .reviews-compact-grid, .faq-compact-grid, .passport-grid, .location-compact, .rating-inputs, .two-col, .addr-row { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- AKSIYA LENTASI -->
   <div class="promo-top-bar">
     <div class="container promo-bar-inner">
       <span id="promoBannerText">🔥 AKSIYA: Bugun 5 kg dan ortiq xaridlarga yetkazib berish BEPUL!</span>
@@ -21,7 +164,6 @@
     </div>
   </div>
 
-  <!-- YUQORI MENYU -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
@@ -49,7 +191,6 @@
     </div>
   </header>
 
-  <!-- ASOSIY BANNER -->
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
@@ -81,7 +222,6 @@
     </div>
   </section>
 
-  <!-- BUGUNGI YANGI KIRIM -->
   <section id="passport" class="compact-section">
     <div class="container">
       <div class="passport-card">
@@ -111,7 +251,6 @@
     </div>
   </section>
 
-  <!-- KATALOG -->
   <section id="catalog" class="catalog-section">
     <div class="container">
       <div class="section-head">
@@ -135,7 +274,6 @@
     </div>
   </section>
 
-  <!-- XARIDORLAR REYTINGI VA FIKRI -->
   <section id="reviews" class="compact-section">
     <div class="container">
       <div class="section-head compact-head">
@@ -170,7 +308,6 @@
     </div>
   </section>
 
-  <!-- SAVOL-JAVOB -->
   <section id="faq" class="compact-section">
     <div class="container">
       <div class="section-head compact-head">
@@ -195,7 +332,6 @@
     </div>
   </section>
 
-  <!-- MANZIL -->
   <section id="location" class="compact-section">
     <div class="container location-compact">
       <div>
@@ -222,7 +358,6 @@
     </div>
   </footer>
 
-  <!-- SAVATCHA VA BUYURTMA MODALI -->
   <div id="cartModal" class="modal-backdrop" hidden onclick="if(event.target===this)closeCart()">
     <div class="modal-box">
       <div class="modal-header">
